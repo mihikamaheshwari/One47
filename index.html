@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070D" />
+  <title>One47 — Club & Café · A Digital Entertainment Destination</title>
+  <meta name="description" content="One47 Club & Café — where premium snooker, PS5 gaming, café culture and social connection converge. Live table availability, instant booking, memberships and tournaments." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ambient atmosphere layers -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora aurora--a"></div>
+    <div class="aurora aurora--b"></div>
+    <div class="aurora aurora--c"></div>
+    <div class="grain"></div>
+    <canvas id="dust"></canvas>
+  </div>
+
+  <!-- scroll progress rail -->
+  <div class="scroll-rail" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#hero" data-magnetic>
+      <span class="nav__mark">147</span>
+      <span class="nav__word">ONE47</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html" class="is-active">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="tournaments.html">Tournaments</a>
+      <a href="booking.html">Book</a>
+    </nav>
+    <a class="btn btn--ghost nav__cta" href="booking.html" data-magnetic>
+      <span>Book a Table</span>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero__stage" data-parallax-scene>
+      <div class="hero__glow" data-depth="0.06"></div>
+      <div class="hero__rays" data-depth="0.03" aria-hidden="true"></div>
+
+      <div class="hero__panel hero__panel--l" data-depth="0.12" aria-hidden="true"></div>
+      <div class="hero__panel hero__panel--r" data-depth="0.16" aria-hidden="true"></div>
+      <div class="hero__orb" data-depth="0.22" aria-hidden="true"></div>
+
+      <div class="hero__content" data-depth="0.05">
+        <div class="eyebrow reveal"><span class="eyebrow__dot"></span> Club &amp; Café · Est. One47</div>
+        <h1 class="hero__title">
+          <span class="line"><span class="reveal-word">The night</span></span>
+          <span class="line"><span class="reveal-word">belongs to</span></span>
+          <span class="line line--accent"><span class="reveal-word">those who play.</span></span>
+        </h1>
+        <p class="hero__sub reveal">Premium snooker, PS5 gaming, café culture and social connection — unified by one seamless digital experience. Reserve your table in seconds.</p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="booking.html" data-magnetic>
+            <span>Book Now</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--line" href="#experience" data-magnetic>
+            <span class="btn__play"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span>Take the tour</span>
+          </a>
+        </div>
+
+        <div class="hero__stats reveal">
+          <div class="stat"><b data-count="3">0</b><span>Premium snooker tables</span></div>
+          <div class="stat"><b data-count="4">0</b><span>PS5 gaming stations</span></div>
+          <div class="stat"><b data-count="24" data-suffix="/7">0</b><span>Online reservations</span></div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#experience" class="hero__scroll" aria-label="Scroll to explore">
+      <span>Scroll to enter</span>
+      <span class="hero__scroll-line"><i></i></span>
+    </a>
+  </section>
+
+  <!-- marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Snooker</span><span class="dot">•</span><span>American Pool</span><span class="dot">•</span><span>PS5 Gaming</span><span class="dot">•</span><span>Café &amp; Dining</span><span class="dot">•</span><span>Chess</span><span class="dot">•</span><span>Carrom</span><span class="dot">•</span><span>Darts</span><span class="dot">•</span><span>Tournaments</span><span class="dot">•</span>
+      <span>Snooker</span><span class="dot">•</span><span>American Pool</span><span class="dot">•</span><span>PS5 Gaming</span><span class="dot">•</span><span>Café &amp; Dining</span><span class="dot">•</span><span>Chess</span><span class="dot">•</span><span>Carrom</span><span class="dot">•</span><span>Darts</span><span class="dot">•</span><span>Tournaments</span><span class="dot">•</span>
+    </div>
+  </div>
+
+  <!-- ===================== EXPERIENCE / ZONES ===================== -->
+  <section class="section experience" id="experience">
+    <div class="section__head">
+      <div class="eyebrow reveal"><span class="eyebrow__dot"></span> The Destination</div>
+      <h2 class="section__title reveal">Five worlds under<br />one atmosphere.</h2>
+      <p class="section__lead reveal">Walk the floor and the room changes character — from the hush of the snooker hall to the glow of the gaming zone. Every corner is engineered to feel exceptional.</p>
+    </div>
+
+    <div class="zones">
+      <article class="zone glass tilt zone--wide reveal" data-tilt>
+        <div class="zone__glow"></div>
+        <div class="zone__index">01</div>
+        <div class="zone__body">
+          <h3>Snooker &amp; Pool</h3>
+          <p>Three tournament-grade snooker tables and American pool under focused low light. Championship cloth, weighted cues, and the quiet drama of a perfect break.</p>
+          <div class="zone__meta"><span>3 Snooker Tables</span><span>American Pool</span><span>Hourly Rates</span></div>
+        </div>
+      </article>
+
+      <article class="zone glass tilt reveal" data-tilt>
+        <div class="zone__glow"></div>
+        <div class="zone__index">02</div>
+        <div class="zone__body">
+          <h3>PS5 Gaming Zone</h3>
+          <p>Next-gen consoles, 4K displays and low-latency setups for solo runs or squad nights.</p>
+          <div class="zone__meta"><span>4K · 120Hz</span><span>Squad Ready</span></div>
+        </div>
+      </article>
+
+      <article class="zone glass tilt reveal" data-tilt>
+        <div class="zone__glow"></div>
+        <div class="zone__index">03</div>
+        <div class="zone__body">
+          <h3>Café &amp; Dining</h3>
+          <p>Curated food, specialty beverages and combos you can pre-order with your table.</p>
+          <div class="zone__meta"><span>Live Kitchen</span><span>Combos</span></div>
+        </div>
+      </article>
+
+      <article class="zone glass tilt zone--wide reveal" data-tilt>
+        <div class="zone__glow"></div>
+        <div class="zone__index">04</div>
+        <div class="zone__body">
+          <h3>Indoor Games</h3>
+          <p>Chess, carrom, darts and a curated shelf of board games — the social heart of the club, always open for a rematch.</p>
+          <div class="zone__meta"><span>Chess</span><span>Carrom</span><span>Darts</span><span>Board Games</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== LIVE STATUS / FEATURES ===================== -->
+  <section class="section live" id="live">
+    <div class="section__head section__head--split">
+      <div>
+        <div class="eyebrow reveal"><span class="eyebrow__dot"></span> Key Features</div>
+        <h2 class="section__title reveal">See it. Price it.<br />Book it. Instantly.</h2>
+      </div>
+      <p class="section__lead reveal">No phone calls, no “is a table free?”. Every reservation flows from live availability to a WhatsApp confirmation — friction removed end to end.</p>
+    </div>
+
+    <div class="live__grid">
+      <!-- live board -->
+      <div class="board glass reveal">
+        <div class="board__top">
+          <span class="board__live"><i></i> LIVE</span>
+          <span class="board__time" id="boardClock">--:--</span>
+        </div>
+        <ul class="board__list" id="boardList">
+          <li data-status="open"><span class="board__name">Snooker · Table 1</span><span class="board__tag">Available</span></li>
+          <li data-status="busy"><span class="board__name">Snooker · Table 2</span><span class="board__tag">1h 12m left</span></li>
+          <li data-status="open"><span class="board__name">Snooker · Table 3</span><span class="board__tag">Available</span></li>
+          <li data-status="open"><span class="board__name">American Pool</span><span class="board__tag">Available</span></li>
+          <li data-status="busy"><span class="board__name">PS5 · Station A</span><span class="board__tag">38m left</span></li>
+          <li data-status="soon"><span class="board__name">PS5 · Station B</span><span class="board__tag">Free at 9:40</span></li>
+        </ul>
+        <a class="board__cta btn btn--primary btn--full" href="booking.html" data-magnetic><span>Reserve an open table</span></a>
+      </div>
+
+      <!-- features -->
+      <div class="features">
+        <article class="feature glass reveal" data-tilt>
+          <div class="feature__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+          </div>
+          <h3>Live Table Status</h3>
+          <p>Real-time availability across snooker, pool and gaming. Guests see exactly what’s free before they book.</p>
+        </article>
+        <article class="feature glass reveal" data-tilt>
+          <div class="feature__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Transparent Hourly Pricing</h3>
+          <p>Clear rates, zero hidden fees. Guests see the full cost before confirming — trust, built in.</p>
+        </article>
+        <article class="feature glass reveal" data-tilt>
+          <div class="feature__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4-1L3 21l1.5-5.5a8.5 8.5 0 1 1 16.5-4z"/></svg>
+          </div>
+          <h3>Instant WhatsApp Confirmation</h3>
+          <p>Every booking is confirmed automatically over WhatsApp. No manual follow-ups, no no-shows.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== JOURNEY ===================== -->
+  <section class="section journey" id="journey">
+    <div class="section__head">
+      <div class="eyebrow reveal"><span class="eyebrow__dot"></span> The Flow</div>
+      <h2 class="section__title reveal">One continuous journey,<br />discovery to loyalty.</h2>
+    </div>
+    <div class="journey__track" id="journeyTrack">
+      <div class="journey__line"><span id="journeyFill"></span></div>
+      <ol class="journey__steps">
+        <li class="jstep reveal"><span class="jstep__num">01</span><h4>Discover</h4><p>Website &amp; social</p></li>
+        <li class="jstep reveal"><span class="jstep__num">02</span><h4>Book</h4><p>Activity &amp; slot</p></li>
+        <li class="jstep reveal"><span class="jstep__num">03</span><h4>Order</h4><p>Food &amp; drinks</p></li>
+        <li class="jstep reveal"><span class="jstep__num">04</span><h4>Pay</h4><p>Online payment</p></li>
+        <li class="jstep reveal"><span class="jstep__num">05</span><h4>Confirm</h4><p>WhatsApp alert</p></li>
+        <li class="jstep reveal"><span class="jstep__num">06</span><h4>Enjoy</h4><p>Visit &amp; play</p></li>
+        <li class="jstep reveal"><span class="jstep__num">07</span><h4>Return</h4><p>Loyalty rewards</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== TOURNAMENTS ===================== -->
+  <section class="section tournaments" id="tournaments">
+    <div class="section__head section__head--split">
+      <div>
+        <div class="eyebrow reveal"><span class="eyebrow__dot"></span> Management</div>
+        <h2 class="section__title reveal">Tournaments,<br />seamlessly run.</h2>
+      </div>
+      <p class="section__lead reveal">From setup to victory, the system pairs players, advances winners and syncs every stage live. Seeded brackets, instant leaderboards, automated payouts.</p>
+    </div>
+
+    <div class="tourn__flow reveal">
+      <div class="tstage"><span>01</span><h4>Setup &amp; Schedule</h4><p>Game type, format, dates &amp; rules.</p></div>
+      <div class="tstage"><span>02</span><h4>Register &amp; Bracket</h4><p>Players join online, brackets auto-generate.</p></div>
+      <div class="tstage"><span>03</span><h4>Live Scores &amp; Ranks</h4><p>Scores update instantly across the board.</p></div>
+      <div class="tstage"><span>04</span><h4>Rewards &amp; Payouts</h4><p>Prizes &amp; loyalty distributed automatically.</p></div>
+    </div>
+
+    <div class="tourn__types">
+      <article class="ttype glass reveal" data-tilt><h3>Snooker</h3><p>Structured match play with seeded brackets and live progression.</p></article>
+      <article class="ttype glass reveal" data-tilt><h3>Pool</h3><p>Flexible formats for league play, knockout rounds or group stages.</p></article>
+      <article class="ttype glass reveal" data-tilt><h3>PS5 Gaming</h3><p>Automated pairings for esports-style competition and scoring.</p></article>
+      <article class="ttype glass reveal" data-tilt><h3>Mixed Activity</h3><p>Multi-format events combining different games and challenges.</p></article>
+    </div>
+  </section>
+
+  <!-- ===================== MEMBERSHIP ===================== -->
+  <section class="section membership" id="membership">
+    <div class="section__head">
+      <div class="eyebrow reveal"><span class="eyebrow__dot"></span> Membership</div>
+      <h2 class="section__title reveal">Belong to the club.</h2>
+      <p class="section__lead reveal">Three tiers, flexible billing, and rewards that compound with every visit.</p>
+      <div class="billing reveal" role="tablist" aria-label="Billing period">
+        <button class="billing__opt is-active" data-billing="monthly" role="tab" aria-selected="true">Monthly</button>
+        <button class="billing__opt" data-billing="yearly" role="tab" aria-selected="false">Yearly <em>Save ~15%</em></button>
+        <span class="billing__pill" id="billingPill"></span>
+      </div>
+    </div>
+
+    <div class="plans">
+      <article class="plan glass reveal" data-tilt>
+        <div class="plan__name">Silver</div>
+        <div class="plan__price"><span class="cur">₹</span><b data-monthly="499" data-yearly="4,999">499</b><span class="per" data-per>/mo</span></div>
+        <ul class="plan__feats">
+          <li>5% discount on all bookings</li>
+          <li>Priority booking access</li>
+          <li>Birthday reward voucher</li>
+          <li>Earn loyalty points every visit</li>
+        </ul>
+        <a class="btn btn--line btn--full" href="booking.html" data-magnetic><span>Choose Silver</span></a>
+      </article>
+
+      <article class="plan glass plan--feature reveal" data-tilt>
+        <div class="plan__badge">Most Popular</div>
+        <div class="plan__glow"></div>
+        <div class="plan__name">Gold</div>
+        <div class="plan__price"><span class="cur">₹</span><b data-monthly="799" data-yearly="7,999">799</b><span class="per" data-per>/mo</span></div>
+        <ul class="plan__feats">
+          <li>10% discount on all bookings</li>
+          <li>Priority booking access</li>
+          <li>Tournament access</li>
+          <li>Exclusive event invitations</li>
+          <li>Double loyalty points</li>
+        </ul>
+        <a class="btn btn--primary btn--full" href="booking.html" data-magnetic><span>Choose Gold</span></a>
+      </article>
+
+      <article class="plan glass reveal" data-tilt>
+        <div class="plan__name">Elite</div>
+        <div class="plan__price"><span class="cur">₹</span><b data-monthly="1,299" data-yearly="12,999">1,299</b><span class="per" data-per>/mo</span></div>
+        <ul class="plan__feats">
+          <li>15% discount on all bookings</li>
+          <li>Top priority booking</li>
+          <li>VIP tournament access</li>
+          <li>Exclusive private events</li>
+          <li>Triple loyalty points</li>
+        </ul>
+        <a class="btn btn--line btn--full" href="booking.html" data-magnetic><span>Choose Elite</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== BOOK CTA ===================== -->
+  <section class="section book" id="book">
+    <div class="book__card glass reveal" data-tilt="4">
+      <div class="book__glow"></div>
+      <div class="eyebrow"><span class="eyebrow__dot"></span> Reserve your night</div>
+      <h2 class="book__title">Your table is<br />one tap away.</h2>
+      <p class="book__sub">Pick your activity, see live table availability, add your café combos — and get an instant WhatsApp confirmation.</p>
+      <div class="hero__actions" style="justify-content:center;margin-top:4px">
+        <a class="btn btn--primary btn--lg" href="booking.html" data-magnetic>
+          <span>Book a Table</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--line btn--lg" href="menu.html" data-magnetic><span>Browse the menu</span></a>
+      </div>
+      <p class="book__note" style="margin-top:22px">Instant confirmation over WhatsApp · No hidden fees</p>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="nav__mark">147</span>
+        <span class="nav__word">ONE47 · CLUB &amp; CAFÉ</span>
+        <p>More than a club — a digital operating system for premium entertainment. Play smarter, stay longer, come back often.</p>
+      </div>
+      <div class="footer__cols">
+        <div><h5>Explore</h5><a href="#experience">Experience</a><a href="#live">Live Status</a><a href="#tournaments">Tournaments</a></div>
+        <div><h5>Club</h5><a href="#membership">Membership</a><a href="booking.html">Book a Table</a><a href="#journey">The Journey</a></div>
+        <div><h5>Visit</h5><a href="#">Directions</a><a href="#">Hours · 11am–1am</a><a href="#">Contact</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© One47 Club &amp; Café. Crafted for the night.</span>
+      <span class="footer__made">Save Time · Grow Revenue · Build Loyalty</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

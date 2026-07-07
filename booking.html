@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070D" />
+  <title>Book a Table — One47 Club &amp; Café</title>
+  <meta name="description" content="Reserve your table at One47 — pick an activity, date, time and see exactly which tables are free in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="pagein">
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora aurora--a"></div><div class="aurora aurora--b"></div><div class="aurora aurora--c"></div>
+    <div class="grain"></div><canvas id="dust"></canvas>
+  </div>
+  <div class="scroll-rail" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="index.html" data-magnetic><span class="nav__mark">147</span><span class="nav__word">ONE47</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="tournaments.html">Tournaments</a>
+      <a href="booking.html" class="is-active">Book</a>
+    </nav>
+    <a class="btn btn--ghost nav__cta" href="tournaments.html" data-magnetic><span>Tournaments</span></a>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <section class="subhero" style="padding-bottom:24px">
+    <div class="crumb reveal"><a href="index.html">One47</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg> Book a Table</div>
+    <h1 class="subhero__title reveal">Reserve<br /><em>your night.</em></h1>
+    <p class="subhero__lead reveal">Pick an activity, choose your slot, and see exactly which tables are open — live. Confirmation lands on WhatsApp in seconds.</p>
+  </section>
+
+  <div class="bookwrap">
+    <!-- LEFT: steps -->
+    <div class="bpanel glass reveal">
+      <!-- 1 activity -->
+      <div class="bstep">
+        <div class="bstep__head"><span class="bstep__n">1</span><h3>Choose your activity</h3></div>
+        <div class="activitysel" id="activitySel"></div>
+      </div>
+
+      <!-- 2 date -->
+      <div class="bstep">
+        <div class="bstep__head"><span class="bstep__n">2</span><h3>Pick a date</h3></div>
+        <div class="cal" id="cal">
+          <div class="cal__top">
+            <b id="calMonth">—</b>
+            <div class="cal__nav">
+              <button id="calPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button id="calNext" aria-label="Next month"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="cal__grid" id="calGrid"></div>
+        </div>
+      </div>
+
+      <!-- 3 time -->
+      <div class="bstep">
+        <div class="bstep__head"><span class="bstep__n">3</span><h3>Select a time slot</h3></div>
+        <div class="slots" id="slots"></div>
+      </div>
+
+      <!-- 4 table map -->
+      <div class="bstep">
+        <div class="bstep__head"><span class="bstep__n">4</span><h3>Pick your table</h3></div>
+        <div class="legend">
+          <span><i class="free"></i> Available</span>
+          <span><i class="booked"></i> Booked</span>
+          <span><i class="sel"></i> Your pick</span>
+        </div>
+        <div class="tablemap" id="tablemap"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: summary -->
+    <aside class="summary glass reveal" data-tilt="3">
+      <div class="summary__head"><h3>Your reservation</h3><span class="live-dot"><i></i> Live pricing</span></div>
+      <p class="sub">Everything updates as you choose.</p>
+      <div class="sline"><span>Activity</span><b id="sActivity">—</b></div>
+      <div class="sline"><span>Date</span><b id="sDate" class="empty">—</b></div>
+      <div class="sline"><span>Time</span><b id="sTime" class="empty">—</b></div>
+      <div class="sline"><span>Table</span><b id="sTable" class="empty">—</b></div>
+
+      <div class="optrow"><span>Session length</span>
+        <div class="durationsel" id="durationSel">
+          <button data-dur="1" class="on">1 hr</button>
+          <button data-dur="2">2 hr</button>
+          <button data-dur="3">3 hr</button>
+        </div>
+      </div>
+      <div class="optrow"><span>Guests</span>
+        <div class="qty"><button id="gMinus" aria-label="Fewer guests">–</button><b id="gCount">2</b><button id="gPlus" aria-label="More guests">+</button></div>
+      </div>
+
+      <!-- pre-ordered café items pulled from the menu cart -->
+      <div class="tray" id="tray"></div>
+
+      <div class="sline"><span>Table rate</span><b id="sRate">—</b></div>
+
+      <div class="field" style="margin-top:16px"><input id="custName" type="text" placeholder="Your name" autocomplete="name" /></div>
+      <div class="field" style="margin-top:10px"><input id="custPhone" type="tel" placeholder="WhatsApp number" autocomplete="tel" /></div>
+      <div class="sline total"><span id="totalLabel">Total</span><b id="sTotal">₹0</b></div>
+      <button class="btn btn--primary btn--full btn--lg" id="confirmBtn" data-magnetic><span id="confirmTxt">Confirm Booking</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="book__note" style="margin-top:14px">Instant WhatsApp confirmation · Free cancellation up to 2 hrs before</p>
+    </aside>
+  </div>
+
+  <!-- MY BOOKINGS (persisted locally) -->
+  <section class="mybookings hidden" id="mybookings">
+    <div class="mb__head">
+      <h2>Your upcoming bookings</h2>
+      <span style="color:var(--muted);font-size:13px" id="mbCount"></span>
+    </div>
+    <div class="mb__grid" id="mbGrid"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__bottom" style="border:0">
+      <span>© One47 Club &amp; Café. Crafted for the night.</span>
+      <span class="footer__made"><a href="index.html">← Back to home</a></span>
+    </div>
+  </footer>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</body>
+</html>

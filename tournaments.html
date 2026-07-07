@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070D" />
+  <title>Tournaments — One47 Club &amp; Café</title>
+  <meta name="description" content="Live tournaments at One47 — brackets, leaderboards and upcoming events across snooker, pool and PS5." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="pagein">
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora aurora--a"></div><div class="aurora aurora--b"></div><div class="aurora aurora--c"></div>
+    <div class="grain"></div><canvas id="dust"></canvas>
+  </div>
+  <div class="scroll-rail" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="index.html" data-magnetic><span class="nav__mark">147</span><span class="nav__word">ONE47</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="tournaments.html" class="is-active">Tournaments</a>
+      <a href="booking.html">Book</a>
+    </nav>
+    <a class="btn btn--ghost nav__cta" href="booking.html" data-magnetic><span>Book a Table</span>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <!-- HERO -->
+  <section class="subhero">
+    <div class="crumb reveal"><a href="index.html">One47</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg> Tournaments</div>
+    <h1 class="subhero__title reveal">Where champions<br /><em>are made.</em></h1>
+    <p class="subhero__lead reveal">Seeded brackets, live scores and automated payouts across snooker, pool and PS5. Register online, climb the ladder, lift the cup.</p>
+    <div class="subhero__meta" data-stagger>
+      <div class="pillstat reveal"><b data-count="6">0</b><span>Live &amp; upcoming</span></div>
+      <div class="pillstat reveal"><b data-count="128">0</b><span>Registered players</span></div>
+      <div class="pillstat reveal"><b><span class="c">₹</span><span data-count="85">0</span>K</b><span>Prize pool</span></div>
+      <div class="pillstat reveal"><b data-count="4">0</b><span>Game formats</span></div>
+    </div>
+  </section>
+
+  <!-- LIVE BANNER -->
+  <div class="livebanner">
+    <div class="livebanner__card glass reveal" data-tilt="4">
+      <div class="livebanner__l">
+        <span class="livebanner__tag"><i></i> LIVE NOW · TABLE 2</span>
+        <h3>One47 Winter Snooker Masters — Semi-Final</h3>
+        <p class="livebanner__sub">Frame 6 in progress · Best of 9</p>
+      </div>
+      <div class="livebanner__r">
+        <div class="m"><b id="scoreA">4</b><span>A. KHANNA</span></div>
+        <div class="m" style="align-self:center;color:var(--muted)">vs</div>
+        <div class="m"><b id="scoreB">3</b><span>R. MEHTA</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRACKET -->
+  <section class="subsection">
+    <div class="subsection__head reveal">
+      <h2>Winter Masters — Bracket</h2>
+      <p>8-player single elimination. Winners advance automatically as scores are entered.</p>
+    </div>
+    <div class="bracket reveal">
+      <div class="round">
+        <div class="round__label">Quarter-Finals</div>
+        <div class="match glass">
+          <div class="match__row win"><span class="p"><span class="match__seed">1</span><span class="n">A. Khanna</span></span><span class="match__score">5</span></div>
+          <div class="match__row"><span class="p"><span class="match__seed">8</span><span class="n">S. Iyer</span></span><span class="match__score">2</span></div>
+        </div>
+        <div class="match glass">
+          <div class="match__row win"><span class="p"><span class="match__seed">4</span><span class="n">R. Mehta</span></span><span class="match__score">5</span></div>
+          <div class="match__row"><span class="p"><span class="match__seed">5</span><span class="n">D. Bose</span></span><span class="match__score">4</span></div>
+        </div>
+        <div class="match glass">
+          <div class="match__row win"><span class="p"><span class="match__seed">2</span><span class="n">V. Nair</span></span><span class="match__score">5</span></div>
+          <div class="match__row"><span class="p"><span class="match__seed">7</span><span class="n">K. Rao</span></span><span class="match__score">1</span></div>
+        </div>
+        <div class="match glass">
+          <div class="match__row win"><span class="p"><span class="match__seed">3</span><span class="n">T. Gill</span></span><span class="match__score">5</span></div>
+          <div class="match__row"><span class="p"><span class="match__seed">6</span><span class="n">M. Shah</span></span><span class="match__score">3</span></div>
+        </div>
+      </div>
+      <div class="round">
+        <div class="round__label">Semi-Finals</div>
+        <div class="match glass match--live">
+          <div class="match__row"><span class="p"><span class="match__seed">1</span><span class="n">A. Khanna</span></span><span class="match__score" id="brA">4</span></div>
+          <div class="match__row"><span class="p"><span class="match__seed">4</span><span class="n">R. Mehta</span></span><span class="match__score" id="brB">3</span></div>
+        </div>
+        <div class="match glass">
+          <div class="match__row win"><span class="p"><span class="match__seed">2</span><span class="n">V. Nair</span></span><span class="match__score">5</span></div>
+          <div class="match__row"><span class="p"><span class="match__seed">3</span><span class="n">T. Gill</span></span><span class="match__score">4</span></div>
+        </div>
+      </div>
+      <div class="round">
+        <div class="round__label">Final</div>
+        <div class="match glass">
+          <div class="match__row"><span class="p"><span class="match__seed">?</span><span class="n">Winner SF1</span></span><span class="match__score">–</span></div>
+          <div class="match__row win"><span class="p"><span class="match__seed">2</span><span class="n">V. Nair</span></span><span class="match__score">–</span></div>
+        </div>
+      </div>
+      <div class="round">
+        <div class="round__label">Champion</div>
+        <div class="champion glass" style="padding:24px 28px">
+          <div class="champion__cup"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></div>
+          <b>TBD</b><span>Winter Masters 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="subsection">
+    <div class="subsection__head reveal">
+      <h2>Season Leaderboard</h2>
+      <p>Ranking points accumulate across every One47 tournament this season.</p>
+    </div>
+    <div class="glass reveal" style="padding:22px 6px">
+      <table class="lb">
+        <thead><tr><th>#</th><th>Player</th><th>Game</th><th style="text-align:right">Wins</th><th style="text-align:right">Points</th></tr></thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ALL TOURNAMENTS -->
+  <section class="subsection">
+    <div class="subsection__head reveal">
+      <h2>All Tournaments</h2>
+      <p>Live events, open registrations and past results.</p>
+    </div>
+    <div class="tgrid" id="tgrid" data-stagger="90"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section book" style="padding-top:20px">
+    <div class="book__card glass reveal" data-tilt="4">
+      <div class="book__glow"></div>
+      <div class="eyebrow"><span class="eyebrow__dot"></span> Compete</div>
+      <h2 class="book__title">Ready to enter<br />the arena?</h2>
+      <p class="book__sub">Register for the next open bracket and get a WhatsApp reminder before your first match.</p>
+      <a class="btn btn--primary btn--lg" href="booking.html" data-magnetic style="margin:0 auto"><span>Register &amp; Book</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__bottom" style="border:0">
+      <span>© One47 Club &amp; Café. Crafted for the night.</span>
+      <span class="footer__made"><a href="index.html">← Back to home</a></span>
+    </div>
+  </footer>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/tournaments.js" defer></script>
+</body>
+</html>

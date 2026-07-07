@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070D" />
+  <title>Owner Console — One47 Club &amp; Café</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="adminbody">
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora aurora--a"></div><div class="aurora aurora--c"></div><canvas id="dust"></canvas>
+  </div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <!-- LOGIN GATE -->
+  <div class="gate" id="gate">
+    <div class="gate__card glass">
+      <span class="nav__mark">147</span>
+      <h2>Owner Console</h2>
+      <p>Enter your access PIN to continue</p>
+      <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="PIN" />
+      <button class="btn btn--primary btn--full" id="pinBtn" data-magnetic><span>Unlock Console</span></button>
+      <p class="gate__hint">Demo PIN: <b style="color:#cbd5e1">1470</b></p>
+    </div>
+  </div>
+
+  <!-- CONSOLE -->
+  <div class="admin" id="console" style="display:none">
+    <!-- SIDEBAR -->
+    <aside class="aside" id="aside">
+      <div class="aside__brand"><span class="nav__mark">147</span><span class="nav__word">ONE47</span></div>
+      <div class="anav is-active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</div>
+      <div class="anav" data-page="bookings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Bookings</div>
+      <div class="anav" data-page="tables">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="8" cy="12" r="1.5"/><circle cx="14" cy="12" r="1.5"/></svg>Live Tables</div>
+      <div class="anav" data-page="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3v18M8 3v6a3 3 0 0 1-4 0M18 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg>Menu Manager</div>
+      <div class="anav" data-page="tournaments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/></svg>Tournaments</div>
+      <div class="anav" data-page="members">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg>Members</div>
+      <div class="aside__foot">
+        <div class="live-dot"><i></i> System online</div>
+        <a href="index.html" style="display:block;margin-top:10px;color:var(--muted)">← Exit to site</a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="amain">
+      <div class="atop">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="iconbtn amenu-btn" id="amenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="atop__r">
+          <span class="live-dot"><i></i> Live · <span id="clock">--:--</span></span>
+          <span class="lb__ava" title="Owner">OW</span>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section class="apage is-active" data-page="dashboard">
+        <div class="kpis">
+          <div class="kpi glass"><div class="kpi__top">Today’s Revenue <span class="kpi__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div><b>₹<span data-count="42.8" data-suffix="K">0</span></b><div class="kpi__delta up">▲ 12.4% vs yesterday</div></div>
+          <div class="kpi glass"><div class="kpi__top">Active Bookings <span class="kpi__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/></svg></span></div><b data-count="18">0</b><div class="kpi__delta up">▲ 5 in the last hour</div></div>
+          <div class="kpi glass"><div class="kpi__top">Tables Occupied <span class="kpi__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="10" rx="2"/></svg></span></div><b><span id="occNow">7</span>/13</b><div class="kpi__delta up">54% utilisation</div></div>
+          <div class="kpi glass"><div class="kpi__top">Café Orders <span class="kpi__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span></div><b data-count="63">0</b><div class="kpi__delta down">▼ 2.1% vs avg</div></div>
+        </div>
+
+        <div class="acols">
+          <div class="panel glass">
+            <div class="panel__head"><h3>Revenue · Last 7 days</h3><span style="color:var(--muted);font-size:12px">₹2.4L total</span></div>
+            <div class="chart" id="chart"></div>
+          </div>
+          <div class="panel glass">
+            <div class="panel__head"><h3>Popular Activities</h3></div>
+            <div id="popular"></div>
+          </div>
+        </div>
+
+        <div class="acols" style="margin-top:16px">
+          <div class="panel glass">
+            <div class="panel__head"><h3>Recent Bookings</h3><button data-goto="bookings">View all</button></div>
+            <table class="atable"><thead><tr><th>Guest</th><th>Activity</th><th>Time</th><th>Status</th></tr></thead><tbody id="recentBk"></tbody></table>
+          </div>
+          <div class="panel glass">
+            <div class="panel__head"><h3>Peak Hours</h3></div>
+            <div id="peak"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOKINGS -->
+      <section class="apage" data-page="bookings">
+        <div class="panel glass">
+          <div class="panel__head"><h3>All Bookings</h3><span style="color:var(--muted);font-size:12px" id="bkCount"></span></div>
+          <div style="overflow-x:auto"><table class="atable">
+            <thead><tr><th>Guest</th><th>Phone</th><th>Activity</th><th>Table</th><th>Date · Time</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+            <tbody id="bkBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- TABLES -->
+      <section class="apage" data-page="tables">
+        <div class="panel glass">
+          <div class="panel__head"><h3>Live Table Control</h3><span class="live-dot"><i></i> Real-time</span></div>
+          <p style="color:var(--muted);font-size:13.5px;margin-bottom:18px">Toggle a table between <b style="color:#5eead4">Available</b> and <b style="color:#94a3b8">Occupied</b>. Changes reflect instantly on the public live board.</p>
+          <div class="amap" id="amap"></div>
+        </div>
+      </section>
+
+      <!-- MENU MANAGER -->
+      <section class="apage" data-page="menu">
+        <div class="panel glass">
+          <div class="panel__head"><h3>Menu Manager</h3><button id="addItem" style="color:var(--accent-hi)">+ Add item</button></div>
+          <div style="overflow-x:auto"><table class="atable">
+            <thead><tr><th>Item</th><th>Category</th><th>Price (₹)</th><th>Available</th><th></th></tr></thead>
+            <tbody id="menuBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- TOURNAMENTS -->
+      <section class="apage" data-page="tournaments">
+        <div class="panel glass">
+          <div class="panel__head"><h3>Tournament Manager</h3><button id="addTourn" style="color:var(--accent-hi)">+ New tournament</button></div>
+          <div style="overflow-x:auto"><table class="atable">
+            <thead><tr><th>Tournament</th><th>Game</th><th>Players</th><th>Prize</th><th>Status</th><th></th></tr></thead>
+            <tbody id="tournBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- MEMBERS -->
+      <section class="apage" data-page="members">
+        <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+          <div class="kpi glass"><div class="kpi__top">Silver</div><b data-count="86">0</b><div class="kpi__delta">₹499/mo · 5% off</div></div>
+          <div class="kpi glass"><div class="kpi__top">Gold</div><b data-count="54">0</b><div class="kpi__delta">₹799/mo · 10% off</div></div>
+          <div class="kpi glass"><div class="kpi__top">Elite</div><b data-count="21">0</b><div class="kpi__delta">₹1,299/mo · 15% off</div></div>
+        </div>
+        <div class="panel glass" style="margin-top:16px">
+          <div class="panel__head"><h3>Membership · Recurring Revenue</h3><span style="color:#5eead4;font-size:12px">MRR ₹1.14L</span></div>
+          <table class="atable"><thead><tr><th>Member</th><th>Tier</th><th>Since</th><th>Loyalty pts</th><th>Renews</th></tr></thead><tbody id="memBody"></tbody></table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

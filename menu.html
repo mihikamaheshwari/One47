@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070D" />
+  <title>Café Menu — One47 Club &amp; Café</title>
+  <meta name="description" content="The One47 café menu — small plates, mains, gaming combos, desserts and specialty beverages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="pagein">
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora aurora--a"></div><div class="aurora aurora--b"></div><div class="aurora aurora--c"></div>
+    <div class="grain"></div><canvas id="dust"></canvas>
+  </div>
+  <div class="scroll-rail" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="index.html" data-magnetic><span class="nav__mark">147</span><span class="nav__word">ONE47</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="is-active">Menu</a>
+      <a href="tournaments.html">Tournaments</a>
+      <a href="booking.html">Book</a>
+    </nav>
+    <a class="btn btn--ghost nav__cta" href="booking.html" data-magnetic><span>Book a Table</span>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <section class="subhero">
+    <div class="crumb reveal"><a href="index.html">One47</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg> Café Menu</div>
+    <h1 class="subhero__title reveal">Fuel for<br /><em>the long game.</em></h1>
+    <p class="subhero__lead reveal">Kitchen-fresh plates, specialty drinks and gaming combos — pre-order alongside your table and it’s ready when you arrive.</p>
+  </section>
+
+  <section class="subsection">
+    <!-- combo highlight -->
+    <div class="combo glass reveal" data-tilt="4">
+      <div class="combo__l">
+        <span class="mitem__tag">★ Best value</span>
+        <h3>The Break Combo</h3>
+        <p>1 hour of snooker + any two mains + a pitcher of cold brew. Built for a squad of four.</p>
+      </div>
+      <div class="combo__price"><b>₹899</b><s>₹1,180</s></div>
+    </div>
+
+    <!-- sticky category filter -->
+    <div class="menufilter" id="menufilter"></div>
+
+    <div class="menugrid" id="menugrid" data-stagger="55"></div>
+  </section>
+
+  <div class="cartdock" id="cartdock">
+    <span class="cartdock__count" id="cartCount">0</span>
+    <div><b id="cartTotal">₹0</b><div style="font-size:11px;color:var(--muted)">in your tray</div></div>
+    <a class="btn btn--primary" href="booking.html" data-magnetic style="padding:11px 18px"><span>Add to booking</span></a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__bottom" style="border:0">
+      <span>© One47 Club &amp; Café. Crafted for the night.</span>
+      <span class="footer__made"><a href="index.html">← Back to home</a></span>
+    </div>
+  </footer>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/menu.js" defer></script>
+</body>
+</html>
